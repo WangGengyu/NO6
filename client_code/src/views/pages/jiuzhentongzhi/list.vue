@@ -51,6 +51,11 @@
 								{{scope.row.tongzhibianhao}}
 							</template>
 						</el-table-column>
+						<el-table-column label="预约编号" :resizable='true' align="left" header-align="left">
+							<template #default="scope">
+								{{scope.row.yuyuebianhao}}
+							</template>
+						</el-table-column>
 						<el-table-column label="医生账号" :resizable='true' align="left" header-align="left">
 							<template #default="scope">
 								{{scope.row.yishengzhanghao}}
@@ -81,9 +86,53 @@
 								{{scope.row.shouji}}
 							</template>
 						</el-table-column>
+						<el-table-column label="通知类型" :resizable='true' align="left" header-align="left">
+							<template #default="scope">
+								{{scope.row.tongzhileixing}}
+							</template>
+						</el-table-column>
+						<el-table-column label="通知内容" :resizable='true' align="left" header-align="left">
+							<template #default="scope">
+								{{scope.row.tongzhineirong}}
+							</template>
+						</el-table-column>
+						<el-table-column label="通知状态" :resizable='true' align="left" header-align="left">
+							<template #default="scope">
+								<el-tag :type="scope.row.tongzhistatus === '成功' ? 'success' : (scope.row.tongzhistatus === '失败' ? 'danger' : 'info')">
+									{{scope.row.tongzhistatus}}
+								</el-tag>
+							</template>
+						</el-table-column>
+						<el-table-column label="失败原因" :resizable='true' align="left" header-align="left">
+							<template #default="scope">
+								{{scope.row.shibaiyuanyin || '-'}}
+							</template>
+						</el-table-column>
+						<el-table-column label="重试时间" :resizable='true' align="left" header-align="left">
+							<template #default="scope">
+								{{scope.row.chongshishijian || '-'}}
+							</template>
+						</el-table-column>
+						<el-table-column label="是否已读" :resizable='true' align="left" header-align="left">
+							<template #default="scope">
+								<el-tag :type="scope.row.shifouyidu === '是' ? 'success' : 'info'">
+									{{scope.row.shifouyidu}}
+								</el-tag>
+							</template>
+						</el-table-column>
 						<el-table-column label="通知备注" :resizable='true' align="left" header-align="left">
 							<template #default="scope">
 								{{scope.row.tongzhibeizhu}}
+							</template>
+						</el-table-column>
+						<el-table-column label="操作" :resizable='true' align="left" header-align="left" width="200">
+							<template #default="scope">
+								<el-button v-if="scope.row.tongzhistatus === '失败'" type="primary" size="small" @click="retryNotice(scope.row.id)">
+									重试
+								</el-button>
+								<el-button v-if="scope.row.shifouyidu === '否'" type="success" size="small" @click="markRead(scope.row.id)">
+									标记已读
+								</el-button>
 							</template>
 						</el-table-column>
 					</el-table>
@@ -216,22 +265,55 @@
 		document.body.removeChild(a);
 	}
 	// 查看大图
-	const preViewUrl = ref('')
-	const preViewVisible = ref(false)
-	const preViewClick = (url) =>{
-		preViewUrl.value = url
-		preViewVisible.value = true
-	}
-	const init = async() => {
-		if(route.query.centerType){
-			centerType.value = true
+const preViewUrl = ref('')
+const preViewVisible = ref(false)
+const preViewClick = (url) =>{
+	preViewUrl.value = url
+	preViewVisible.value = true
+}
+
+// 重试通知
+const retryNotice = (noticeId) => {
+	context?.$http({
+		url: `notice/retry`,
+		method: 'get',
+		params: { noticeId: noticeId }
+	}).then(res => {
+		if (res.data.code === 0) {
+			context?.$toolUtil.message('重试发送成功', 'success')
+			getList()
+		} else {
+			context?.$toolUtil.message('重试发送失败', 'error')
 		}
-        if(context.$toolUtil.storageGet('frontToken') && !user.value.id){
-            await store.dispatch("user/getSession")
-        }
-		getList()
+	})
+}
+
+// 标记已读
+const markRead = (noticeId) => {
+	context?.$http({
+		url: `jiuzhentongzhi/markRead`,
+		method: 'get',
+		params: { id: noticeId }
+	}).then(res => {
+		if (res.data.code === 0) {
+			context?.$toolUtil.message('标记已读成功', 'success')
+			getList()
+		} else {
+			context?.$toolUtil.message('标记已读失败', 'error')
+		}
+	})
+}
+
+const init = async() => {
+	if(route.query.centerType){
+		centerType.value = true
 	}
-	init()
+    if(context.$toolUtil.storageGet('frontToken') && !user.value.id){
+        await store.dispatch("user/getSession")
+    }
+	getList()
+}
+init()
 </script>
 <style lang="scss" scoped>
 	// 返回盒子

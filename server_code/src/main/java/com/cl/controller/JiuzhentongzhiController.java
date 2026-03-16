@@ -191,6 +191,21 @@ public class JiuzhentongzhiController {
         return R.ok();
     }
     
+    /**
+     * 标记为已读
+     */
+    @RequestMapping("/markRead")
+    @SysLog("标记就诊通知为已读")
+    public R markRead(@RequestParam Long id){
+        JiuzhentongzhiEntity jiuzhentongzhi = jiuzhentongzhiService.selectById(id);
+        if(jiuzhentongzhi != null){
+            jiuzhentongzhi.setShifouyidu("是");
+            jiuzhentongzhiService.updateById(jiuzhentongzhi);
+            return R.ok("标记已读成功");
+        }
+        return R.error("通知不存在");
+    }
+    
 	
 
 

@@ -54,25 +54,31 @@ public class JiuzhentongzhiEntity<T> implements Serializable {
 	/**
 	 * 通知编号
 	 */
-					
+				
 	private String tongzhibianhao;
+	
+	/**
+	 * 预约编号
+	 */
+				
+	private String yuyuebianhao;
 	
 	/**
 	 * 医生账号
 	 */
-					
+				
 	private String yishengzhanghao;
 	
 	/**
 	 * 电话
 	 */
-					
+				
 	private String dianhua;
 	
 	/**
 	 * 就诊时间
 	 */
-				
+			
 	@JsonFormat(locale="zh", timezone="GMT+8", pattern="yyyy-MM-dd HH:mm:ss")
 	@DateTimeFormat 		
 	private Date jiuzhenshijian;
@@ -80,7 +86,7 @@ public class JiuzhentongzhiEntity<T> implements Serializable {
 	/**
 	 * 通知时间
 	 */
-				
+			
 	@JsonFormat(locale="zh", timezone="GMT+8", pattern="yyyy-MM-dd HH:mm:ss")
 	@DateTimeFormat 		
 	private Date tongzhishijian;
@@ -88,19 +94,57 @@ public class JiuzhentongzhiEntity<T> implements Serializable {
 	/**
 	 * 账号
 	 */
-					
+				
 	private String zhanghao;
 	
 	/**
 	 * 手机
 	 */
-					
+				
 	private String shouji;
+	
+	/**
+	 * 通知类型
+	 */
+				
+	private String tongzhileixing;
+	
+	/**
+	 * 通知内容
+	 */
+				
+	private String tongzhineirong;
+	
+	/**
+	 * 通知状态
+	 */
+				
+	private String tongzhistatus;
+	
+	/**
+	 * 失败原因
+	 */
+				
+	private String shibaiyuanyin;
+	
+	/**
+	 * 重试时间
+	 */
+			
+	@JsonFormat(locale="zh", timezone="GMT+8", pattern="yyyy-MM-dd HH:mm:ss")
+	@DateTimeFormat 		
+	private Date chongshishijian;
+	
+	/**
+	 * 是否已读
+	 */
+				
+	private String shifouyidu;
 	
 	/**
 	 * 通知备注
 	 */
-					
+				
 	private String tongzhibeizhu;
 	
 
@@ -216,6 +260,90 @@ public class JiuzhentongzhiEntity<T> implements Serializable {
 	 */
 	public String getTongzhibeizhu() {
 		return tongzhibeizhu;
+	}
+	/**
+	 * 设置：预约编号
+	 */
+	public void setYuyuebianhao(String yuyuebianhao) {
+		this.yuyuebianhao = yuyuebianhao;
+	}
+	/**
+	 * 获取：预约编号
+	 */
+	public String getYuyuebianhao() {
+		return yuyuebianhao;
+	}
+	/**
+	 * 设置：通知类型
+	 */
+	public void setTongzhileixing(String tongzhileixing) {
+		this.tongzhileixing = tongzhileixing;
+	}
+	/**
+	 * 获取：通知类型
+	 */
+	public String getTongzhileixing() {
+		return tongzhileixing;
+	}
+	/**
+	 * 设置：通知内容
+	 */
+	public void setTongzhineirong(String tongzhineirong) {
+		this.tongzhineirong = tongzhineirong;
+	}
+	/**
+	 * 获取：通知内容
+	 */
+	public String getTongzhineirong() {
+		return tongzhineirong;
+	}
+	/**
+	 * 设置：通知状态
+	 */
+	public void setTongzhistatus(String tongzhistatus) {
+		this.tongzhistatus = tongzhistatus;
+	}
+	/**
+	 * 获取：通知状态
+	 */
+	public String getTongzhistatus() {
+		return tongzhistatus;
+	}
+	/**
+	 * 设置：失败原因
+	 */
+	public void setShibaiyuanyin(String shibaiyuanyin) {
+		this.shibaiyuanyin = shibaiyuanyin;
+	}
+	/**
+	 * 获取：失败原因
+	 */
+	public String getShibaiyuanyin() {
+		return shibaiyuanyin;
+	}
+	/**
+	 * 设置：重试时间
+	 */
+	public void setChongshishijian(Date chongshishijian) {
+		this.chongshishijian = chongshishijian;
+	}
+	/**
+	 * 获取：重试时间
+	 */
+	public Date getChongshishijian() {
+		return chongshishijian;
+	}
+	/**
+	 * 设置：是否已读
+	 */
+	public void setShifouyidu(String shifouyidu) {
+		this.shifouyidu = shifouyidu;
+	}
+	/**
+	 * 获取：是否已读
+	 */
+	public String getShifouyidu() {
+		return shifouyidu;
 	}
 
 }
